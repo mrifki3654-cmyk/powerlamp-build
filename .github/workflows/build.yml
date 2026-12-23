@@ -20,10 +20,10 @@ jobs:
           wget -q https://services.gradle.org/distributions/gradle-7.6.4-bin.zip
           unzip -q gradle-7.6.4-bin.zip
 
-      - name: Build every zip in the repo
+      - name: Build every mod zip in the repo
         run: |
           mkdir -p out
-          for z in *.zip; do
+          for z in powerlamp-*.zip; do
             d="work-$(basename "$z" .zip)"
             mkdir "$d"
             unzip -q "$z" -d "$d"
