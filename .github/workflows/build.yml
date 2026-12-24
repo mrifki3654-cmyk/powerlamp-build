@@ -23,7 +23,7 @@ jobs:
       - name: Build every mod zip in the repo
         run: |
           mkdir -p out
-          for z in powerlamp-*.zip; do
+          for z in saferope-*.zip; do
             d="work-$(basename "$z" .zip)"
             mkdir "$d"
             unzip -q "$z" -d "$d"
