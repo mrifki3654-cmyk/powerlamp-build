@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:
@@ -20,16 +22,15 @@ jobs:
           wget -q https://services.gradle.org/distributions/gradle-7.6.4-bin.zip
           unzip -q gradle-7.6.4-bin.zip
 
-      - name: Build every mod zip in the repo
+      - name: Build the newest saferope zip
         run: |
           mkdir -p out
-          for z in saferope-*.zip; do
-            d="work-$(basename "$z" .zip)"
-            mkdir "$d"
-            unzip -q "$z" -d "$d"
-            (cd "$d" && "$GITHUB_WORKSPACE/gradle-7.6.4/bin/gradle" build --no-daemon)
-            cp "$d"/build/libs/*.jar out/
-          done
+          z=$(for f in saferope-*.zip; do echo "$(git log -1 --format=%ct -- "$f")|$f"; done | sort -n | tail -1 | cut -d'|' -f2-)
+          echo "Building: $z"
+          mkdir work-build
+          unzip -q "$z" -d work-build
+          (cd work-build && "$GITHUB_WORKSPACE/gradle-7.6.4/bin/gradle" build --no-daemon)
+          cp work-build/build/libs/*.jar out/
           ls -l out
 
       - uses: actions/upload-artifact@v4
